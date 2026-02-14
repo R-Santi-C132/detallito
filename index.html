@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="1.jpeg">
+  <title>unclick+ (con principio y fin)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #9929EA; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Tahoma";
+      font-style: normal;
+      color: #FFA6E7;
+      cursor: pointer;
+      padding: 20px;
+    }
+    .container {
+      text-align: center;
+      width: 100%;
+      max-width: 500px;
+      padding: 24px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+    img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 1.4rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+    p {
+      margin-top: 10px;
+      opacity: 0.6;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body onclick="changeVibe()">
+  <div class="container">
+    <img id="vibeImage" src="1.jpeg" alt="vibe image" />
+    <h1 id="phrase">FELIZ 14 DE FEBRERO, mi vida chula <3</h1>
+  </div>
+
+  <script>
+    // ========== TUS FRASES EN ORDEN ==========
+    const phrases = [
+      "No le sé mucho a la programación,\n\n pero quería darte un detallito digital \n\n porque mi preciosa se lo merece",
+      "Una noche te dije que \n\n no te dejaría ir fácilmente, \n\n porque en tus ojos veía mi futuro \n\n sin siquiera saberlo",
+      "FELIZ 14 DE FEBRERO, mi vida, mi cielo, mi todo ",
+      "Desde que llegaste a mi vida \n\n me has dado mucha felicidad, \n\n más de la que imaginaba",
+      "¿Ya te dije que te quiero? \n\n ¿Que te amo más de lo que te imaginas?",
+      "Contigo es con quién quiero compartir esta vida",
+      "Sueño el día en que podamos \n\n compartir más que solo días",
+      "Mi solecito, mi cielo, \n\n mi chiquita, mi culona",
+      "Quien me hace reir, enojar, emocionar, suspirar",
+      "Simplemente mi complemento, mi refugio..",
+      "¿Un año más juntos?"
+    ];
+
+    // ========== TUS IMÁGENES EN ORDEN (deben tener la MISMA CANTIDAD que las frases) ==========
+    const images = [
+      "17.jpeg",
+      "1.jpeg",
+      "15.jpeg",
+      "4.jpeg",
+      "7.jpeg",
+      "12.jpeg",
+      "3.jpeg",
+      "10.jpeg",
+      "5.jpeg",
+      "11.jpeg",
+      "18.jpeg"
+      // Si tienes más imágenes, agrega más frases para que coincidan
+    ];
+
+    // Obtener los elementos
+    const phraseEl = document.getElementById("phrase");
+    const imageEl = document.getElementById("vibeImage");
+
+    // Verificar que los elementos existen
+    if (!phraseEl || !imageEl) {
+      document.body.innerHTML = "<h1 style='color:red;'>Error: no se encontraron los elementos. Revisa que los IDs sean 'phrase' y 'vibeImage' en el HTML.</h1>";
+      throw new Error("Elementos no encontrados");
+    }
+
+    // Variables de control
+    let currentIndex = 0;       // índice de la diapositiva actual
+    let showing = "text";       // "text" o "image"
+
+    // Mostrar la primera frase y ocultar la imagen
+    phraseEl.textContent = phrases[0];
+    phraseEl.style.display = "block";
+    imageEl.style.display = "none";
+
+    // Función que se ejecuta al hacer clic (debe estar en el ámbito global)
+    window.changeVibe = function() {
+      // Si ya terminamos, mostramos un mensaje final y no hacemos más
+      if (currentIndex >= phrases.length) {
+        phraseEl.textContent = "✨ ¡Gracias por ver, te amo! ✨";
+        phraseEl.style.display = "block";
+        imageEl.style.display = "none";
+        return;
+      }
+
+      if (showing === "text") {
+        // Estamos mostrando la frase actual → mostramos su imagen
+        phraseEl.style.display = "none";
+        imageEl.src = images[currentIndex];
+        imageEl.style.display = "block";
+        showing = "image";
+      } else {
+        // Estamos mostrando la imagen → pasamos a la siguiente frase
+        imageEl.style.display = "none";
+        currentIndex++;
+
+        if (currentIndex < phrases.length) {
+          phraseEl.textContent = phrases[currentIndex];
+          phraseEl.style.display = "block";
+          showing = "text";
+        } else {
+          // Ya no hay más frases: mensaje de fin
+          phraseEl.textContent = "🎉 Fin de la presentación 🎉";
+          phraseEl.style.display = "block";
+          // No cambiamos showing para que no se pueda seguir
+        }
+      }
+    };
+  </script>
+</body>
+</html>
